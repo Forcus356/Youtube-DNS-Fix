@@ -147,7 +147,7 @@
     border-radius: 22px;
     font-size: 12.5px;
     font-weight: 500;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     transition: all 0.3s;
   }
 
@@ -180,17 +180,23 @@
     50% { opacity: 0.4; transform: scale(0.8); }
   }
 
+  .actions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
   .help-link {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 14px 16px;
+    padding: 12px 14px;
     background: #1a1a1a;
     border: 1px solid #2a2a2a;
     border-radius: 12px;
     cursor: pointer;
     transition: all 0.25s;
-    font-size: 13.5px;
+    font-size: 13px;
     color: #999;
     user-select: none;
   }
@@ -207,15 +213,15 @@
   }
 
   .help-icon {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
     background: #2a2a2a;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
     color: #888;
     transition: all 0.25s;
@@ -229,7 +235,7 @@
   .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.75);
+    background: rgba(0,0,0,0.78);
     backdrop-filter: blur(8px);
     display: flex;
     align-items: center;
@@ -249,9 +255,11 @@
     background: #1a1a1a;
     border: 1px solid #333;
     border-radius: 16px;
-    padding: 24px;
-    width: calc(100% - 32px);
-    max-width: 340px;
+    padding: 20px;
+    width: calc(100% - 28px);
+    max-width: 344px;
+    max-height: 94vh;
+    overflow-y: auto;
     transform: translateY(20px) scale(0.95);
     transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   }
@@ -264,18 +272,18 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
   }
 
   .modal-title {
-    font-size: 16px;
+    font-size: 15.5px;
     font-weight: 700;
     color: #f1f1f1;
   }
 
   .modal-close {
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     border: none;
     background: #2a2a2a;
@@ -284,7 +292,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 16px;
+    font-size: 15px;
     transition: all 0.2s;
   }
 
@@ -293,55 +301,126 @@
     color: #fff;
   }
 
-  .modal-desc {
-    font-size: 13px;
-    color: #999;
-    margin-bottom: 16px;
-    line-height: 1.6;
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: #111;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid #262626;
+    margin-bottom: 14px;
   }
 
-  .modal-desc .highlight {
-    background: #2a2a2a;
-    padding: 2px 7px;
-    border-radius: 5px;
+  .mode-tab {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #888;
     font-size: 12px;
-    color: #ff6b6b;
-    font-family: 'Cascadia Code', 'Fira Code', monospace;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .mode-tab.active {
+    background: #262626;
+    color: #fff;
+  }
+
+  .modal-desc {
+    font-size: 12.5px;
+    color: #999;
+    margin-bottom: 12px;
+    line-height: 1.5;
   }
 
   .modal textarea {
     width: 100%;
-    height: 110px;
+    height: 105px;
     background: #0f0f0f;
     border: 1px solid #333;
     border-radius: 10px;
-    padding: 14px;
+    padding: 12px;
     font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
     font-size: 11.5px;
     color: #e0e0e0;
     resize: none;
     outline: none;
     transition: border-color 0.25s;
-    line-height: 1.6;
+    line-height: 1.5;
   }
 
-  .modal textarea:focus {
+  .modal textarea:focus,
+  .field-input:focus {
     border-color: #ff0000;
   }
 
-  .modal textarea::placeholder {
+  .modal textarea::placeholder,
+  .field-input::placeholder {
     color: #555;
+  }
+
+  .field-group {
+    margin-bottom: 10px;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 11.5px;
+    color: #999;
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+
+  .input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .field-input {
+    width: 100%;
+    background: #0f0f0f;
+    border: 1px solid #333;
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+    font-size: 12.5px;
+    color: #e0e0e0;
+    outline: none;
+    transition: border-color 0.25s;
+  }
+
+  .field-input.has-btn {
+    padding-right: 36px;
+  }
+
+  .eye-btn {
+    position: absolute;
+    right: 8px;
+    background: none;
+    border: none;
+    color: #777;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px;
+  }
+
+  .eye-btn:hover {
+    color: #ccc;
   }
 
   .modal-btn {
     width: 100%;
-    padding: 13px;
-    margin-top: 16px;
+    padding: 12px;
+    margin-top: 12px;
     border: none;
     border-radius: 10px;
     background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
     color: #fff;
-    font-size: 14.5px;
+    font-size: 13.5px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.25s;
@@ -359,14 +438,14 @@
 
   .error-msg {
     display: none;
-    margin-top: 14px;
-    padding: 12px 14px;
+    margin-top: 12px;
+    padding: 10px 12px;
     background: rgba(217,48,37,0.1);
     border: 1px solid rgba(217,48,37,0.25);
     border-radius: 10px;
-    font-size: 12.5px;
+    font-size: 12px;
     color: #ff6b6b;
-    line-height: 1.5;
+    line-height: 1.45;
   }
 
   .error-msg.show {
@@ -382,14 +461,14 @@
 
   .toast {
     position: fixed;
-    bottom: 16px;
+    bottom: 14px;
     left: 50%;
     transform: translateX(-50%) translateY(80px);
     background: #2a2a2a;
     border: 1px solid #444;
     border-radius: 10px;
-    padding: 10px 18px;
-    font-size: 13px;
+    padding: 9px 16px;
+    font-size: 12.5px;
     color: #4ade80;
     z-index: 200;
     opacity: 0;
@@ -403,14 +482,14 @@
   }
 
   .tip-box {
-    margin-top: 12px;
-    padding: 10px 12px;
+    margin-top: 10px;
+    padding: 9px 11px;
     background: rgba(255,193,7,0.08);
     border: 1px solid rgba(255,193,7,0.2);
     border-radius: 8px;
     font-size: 11.5px;
     color: #ffc107;
-    line-height: 1.5;
+    line-height: 1.45;
     display: none;
   }
 
@@ -449,9 +528,15 @@
       <span id="statusText">Фикс выключен</span>
     </div>
 
-    <div class="help-link" id="helpLink">
-      <div class="help-icon">?</div>
-      Фикс не работает? Помочь настроить
+    <div class="actions-list">
+      <div class="help-link" id="helpLink">
+        <div class="help-icon">?</div>
+        Фикс не работает? Настроить из конфига
+      </div>
+      <div class="help-link" id="manualLink">
+        <div class="help-icon">✎</div>
+        Ввести порт и пароль вручную
+      </div>
     </div>
 
   </div>
@@ -463,11 +548,41 @@
         <span class="modal-title">Настройка подключения</span>
         <button class="modal-close" id="modalClose">✕</button>
       </div>
-      <p class="modal-desc">
-        Если у вас установлена программа для обхода блокировок (VPN), вставьте её настройки сюда. Мы сами найдём нужные данные.
-      </p>
-      <textarea id="configInput" placeholder='Вставьте настройки из вашей программы сюда...'></textarea>
-      <button class="modal-btn" id="parseBtn">Найти настройки автоматически</button>
+
+      <div class="mode-tabs">
+        <button type="button" class="mode-tab active" id="tabAuto">Из конфига</button>
+        <button type="button" class="mode-tab" id="tabManual">Вручную</button>
+      </div>
+
+      <!-- Вкладка автопарсинга -->
+      <div id="autoView">
+        <p class="modal-desc">
+          Вставьте конфиг из Happ или INCY — расширение само найдёт порт, логин и пароль SOCKS5.
+        </p>
+        <textarea id="configInput" placeholder='Вставьте настройки из вашей программы сюда...'></textarea>
+        <button class="modal-btn" id="parseBtn">Найти настройки автоматически</button>
+      </div>
+
+      <!-- Вкладка ручного ввода -->
+      <div id="manualView" style="display: none;">
+        <div class="field-group">
+          <label class="field-label" for="manualPort">SOCKS5 порт (127.0.0.1)</label>
+          <input type="number" class="field-input" id="manualPort" min="1" max="65535" placeholder="10808">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="manualUser">Логин (user, если есть защита)</label>
+          <input type="text" class="field-input" id="manualUser" placeholder="Оставьте пустым, если без пароля">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="manualPass">Пароль (pass)</label>
+          <div class="input-wrap">
+            <input type="password" class="field-input has-btn" id="manualPass" placeholder="Оставьте пустым, если без пароля">
+            <button type="button" class="eye-btn" id="togglePassBtn" title="Показать/скрыть пароль">👁</button>
+          </div>
+        </div>
+        <button class="modal-btn" id="saveManualBtn">Сохранить настройки</button>
+      </div>
+
       <div class="error-msg" id="errorMsg"></div>
       <div class="tip-box" id="tipBox">
         💡 Нет программы для обхода блокировок? Попробуйте Happ или INCY — они работают с этим расширением.
