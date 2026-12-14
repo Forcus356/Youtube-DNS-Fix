@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "YouTube Фикс",
-  "version": "1.2",
-  "description": "Фикс YouTube для браузеров через локальный SOCKS5 прокси",
+  "version": "1.3",
+  "description": "Фикс YouTube для браузеров через локальный SOCKS5/HTTP прокси",
   "permissions": [
     "proxy",
     "storage",

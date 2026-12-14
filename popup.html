@@ -496,6 +496,40 @@
   .tip-box.show {
     display: block;
   }
+
+  .route-block {
+    margin-bottom: 14px;
+  }
+
+  .route-block .mode-tabs {
+    margin-bottom: 8px;
+  }
+
+  .route-title {
+    font-size: 12px;
+    color: #999;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .route-hint,
+  .field-hint {
+    font-size: 11.5px;
+    color: #777;
+    line-height: 1.45;
+  }
+
+  .field-hint {
+    margin: -4px 0 10px;
+  }
+
+  #mainError {
+    margin: 0 0 14px;
+  }
+
+  select.field-input {
+    cursor: pointer;
+  }
 </style>
 </head>
 <body>
@@ -528,6 +562,17 @@
       <span id="statusText">Фикс выключен</span>
     </div>
 
+    <div class="route-block">
+      <div class="route-title">Что направлять через прокси</div>
+      <div class="mode-tabs">
+        <button type="button" class="mode-tab active" id="routeYoutube">Только YouTube</button>
+        <button type="button" class="mode-tab" id="routeAll">Весь трафик</button>
+      </div>
+      <div class="route-hint" id="routeHint"></div>
+    </div>
+
+    <div class="error-msg" id="mainError"></div>
+
     <div class="actions-list">
       <div class="help-link" id="helpLink">
         <div class="help-icon">?</div>
@@ -557,7 +602,7 @@
       <!-- Вкладка автопарсинга -->
       <div id="autoView">
         <p class="modal-desc">
-          Вставьте конфиг из Happ или INCY — расширение само найдёт порт, логин и пароль SOCKS5.
+          Вставьте конфиг из Happ или INCY — расширение само найдёт порт, тип прокси (SOCKS5 или HTTP) и пароль, если он есть.
         </p>
         <textarea id="configInput" placeholder='Вставьте настройки из вашей программы сюда...'></textarea>
         <button class="modal-btn" id="parseBtn">Найти настройки автоматически</button>
@@ -566,7 +611,15 @@
       <!-- Вкладка ручного ввода -->
       <div id="manualView" style="display: none;">
         <div class="field-group">
-          <label class="field-label" for="manualPort">SOCKS5 порт (127.0.0.1)</label>
+          <label class="field-label" for="manualScheme">Тип прокси</label>
+          <select class="field-input" id="manualScheme">
+            <option value="socks5">SOCKS5</option>
+            <option value="http">HTTP</option>
+          </select>
+        </div>
+        <p class="field-hint">Логин и пароль принимаются только для типа HTTP.</p>
+        <div class="field-group">
+          <label class="field-label" for="manualPort">Порт (127.0.0.1)</label>
           <input type="number" class="field-input" id="manualPort" min="1" max="65535" placeholder="10808">
         </div>
         <div class="field-group">
